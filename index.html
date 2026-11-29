@@ -1,5 +1,22 @@
 <!doctype html>
 <html lang="es">
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1022930553392791');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1022930553392791&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -320,6 +337,41 @@ items.forEach(function(it){var b=it.querySelector('.lvb');
 var stk=document.getElementById('stk'),of=document.getElementById('oferta');
 function sc(){var show=window.innerWidth<=640&&window.scrollY>500;var r=of.getBoundingClientRect();var inOffer=r.top<window.innerHeight&&r.bottom>0;stk.style.display=(show&&!inOffer)?'flex':'none'}
 window.addEventListener('scroll',sc,{passive:true});window.addEventListener('resize',sc);sc();
+})();
+</script>
+  <script>
+(function(){
+  if (window.__mkEventos) return;
+  window.__mkEventos = true;
+  var CONTENT = {
+    content_name: 'Mega Kit Oraciones',
+    content_ids: ['PAGINA_A'],
+    content_type: 'product',
+    value: 12.90,
+    currency: 'USD'
+  };
+  var last = {};
+  function send(ev){
+    var now = Date.now();
+    if (last[ev] && now - last[ev] < 3000) return;
+    last[ev] = now;
+    try { if (window.fbq) fbq('track', ev, CONTENT, {eventID: ev + '_' + now}); } catch(e){}
+  }
+  var viewed = false, offer = document.getElementById('oferta');
+  if (offer && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es, o){
+      es.forEach(function(e){
+        if (e.isIntersecting && !viewed){ viewed = true; send('ViewContent'); o.disconnect(); }
+      });
+    }, {threshold: .35}).observe(offer);
+  }
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      send('InitiateCheckout');
+      setTimeout(function(){ location.href = a.href; }, 250);
+    });
+  });
 })();
 </script>
 </body>
